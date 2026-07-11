@@ -3,9 +3,6 @@
 .git
 .gitignore
 data/
-models/
-*.pkl
-*.joblib
 *.csv
 *.parquet
 *.zip
