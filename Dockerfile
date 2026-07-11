@@ -10,4 +10,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 EXPOSE 8000
-CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Shell form so $PORT (injected by Railway/Render/Heroku) is expanded; falls back to 8000 locally
+CMD uvicorn src.api.main:app --host 0.0.0.0 --port ${PORT:-8000}
