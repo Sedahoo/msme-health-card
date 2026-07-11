@@ -1,0 +1,15 @@
+{
+  "short_name": "MSME Health Card",
+  "name": "MSME Financial Health Card",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#17150F",
+  "background_color": "#F7F5F0"
+}

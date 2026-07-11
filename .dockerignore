@@ -1,0 +1,17 @@
+.env
+.env.*
+.git
+.gitignore
+data/
+*.csv
+*.parquet
+*.zip
+*.pdf
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+frontend/node_modules/
+frontend/build/
+requirements-train.txt
