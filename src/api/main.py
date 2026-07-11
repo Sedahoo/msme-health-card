@@ -139,7 +139,8 @@ def assess(msme: MSMEInput):
         )
 
     row_dict = {f: getattr(msme, f, None) for f in ALL_FEATURES}
-    X_row = pd.DataFrame([row_dict])
+    # float64 so all-missing columns are NaN (LightGBM-native), never object dtype
+    X_row = pd.DataFrame([row_dict]).astype("float64")
 
     if _training_df is not None:
         for col in ALL_FEATURES:

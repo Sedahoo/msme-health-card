@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import InfoTip from './InfoTip';
+import { Badge, Card } from './ui';
 
-const DEMO_PROFILES = {
+export const DEMO_PROFILES = {
   healthy: {
     label: 'Healthy MSME (Textile Mfg, Gujarat)',
     data: {
@@ -112,181 +113,227 @@ const FIELD_INFO = {
   ewaybill_value_lakhs: 'Raw input from GSTN e-way bill portal: total value of e-way bills generated in the last 12 months in Rs lakhs. For manufacturing/trading firms, this should track reasonably close to GST turnover.',
 };
 
-export default function MSMEForm({ onSubmit, loading }) {
-  const [formData, setFormData] = useState({ gstin: '', industry_type: 'manufacturing' });
-  const [activeDemo, setActiveDemo] = useState(null);
+export const IDENTITY_FIELDS = [
+  { name: 'gstin', label: 'GSTIN' },
+  { name: 'industry_type', label: 'Industry type' },
+  { name: 'turnover_band', label: 'Turnover band' },
+  { name: 'state', label: 'State' },
+];
 
-  const handleDemo = (key) => {
-    setFormData(DEMO_PROFILES[key].data);
-    setActiveDemo(key);
-  };
+export const PILLAR_SECTIONS = [
+  {
+    key: 'p1', title: 'P1 — Cash Flow Resilience', subtitle: 'Setu Account Aggregator',
+    fields: [
+      { name: 'inflow_cv', label: 'Cash Flow Volatility (CV)', step: 0.01 },
+      { name: 'min_balance_days', label: 'Days Above Minimum Balance', step: 1 },
+      { name: 'inflow_outflow_lag', label: 'Payment Collection Lag (days)', step: 1 },
+      { name: 'drawdown_recovery_days', label: 'Recovery Time from Dip (days)', step: 1 },
+      { name: 'loss_absorption_buffer', label: 'Cash Buffer (days of outflow)', step: 1 },
+    ],
+  },
+  {
+    key: 'p2', title: 'P2 — Revenue Quality', subtitle: 'GSTN + CIBIL / Experian / Equifax',
+    fields: [
+      { name: 'gst_mismatch_pct', label: 'GSTR-1 vs GSTR-3B Mismatch', step: 0.01 },
+      { name: 'gst_filing_punctuality', label: 'GST Filing Punctuality (0-1)', step: 0.01 },
+      { name: 'itc_reversal_freq', label: 'ITC Reversal Frequency', step: 0.01 },
+      { name: 'buyer_concentration_hhi', label: 'Buyer Concentration HHI (0-1)', step: 0.01 },
+      { name: 'ext_source_1', label: 'Credit Bureau Score 1 (0-1)', step: 0.01 },
+      { name: 'ext_source_2', label: 'Credit Bureau Score 2 (0-1)', step: 0.01 },
+      { name: 'ext_source_3', label: 'Credit Bureau Score 3 (0-1)', step: 0.01 },
+    ],
+  },
+  {
+    key: 'p3', title: 'P3 — Obligation Discipline', subtitle: 'EPFO + DISCOM + GSTN + bank statement',
+    fields: [
+      { name: 'epfo_payment_regularity', label: 'EPFO Payment Regularity (0-1)', step: 0.01 },
+      { name: 'utility_delinquency_flag', label: 'Utility Delinquency (0=No, 1=Yes)', step: 1 },
+      { name: 'gst_late_fee_incidence', label: 'GST Late Filing Rate', step: 0.01 },
+      { name: 'emi_bounce_rate', label: 'EMI Bounce Rate', step: 0.01 },
+      { name: 'avg_days_past_due', label: 'Avg Days Past Due', step: 1 },
+    ],
+  },
+  {
+    key: 'p4', title: 'P4 — Operational Vitality', subtitle: 'EPFO ECR + DISCOM + GSTN purchase data',
+    fields: [
+      { name: 'epfo_headcount_delta_6m', label: 'Headcount Growth 6m (-1 to +1)', step: 0.01 },
+      { name: 'epfo_headcount_delta_12m', label: 'Headcount Growth 12m (-1 to +1)', step: 0.01 },
+      { name: 'electricity_kwh_trend', label: 'Electricity Trend (-1 to +1)', step: 0.01 },
+      { name: 'supplier_diversity_score', label: 'Supplier Diversity (0-1)', step: 0.01 },
+    ],
+  },
+  {
+    key: 'p5', title: 'P5 — Leverage & Liquidity', subtitle: 'Setu AA + credit bureau',
+    fields: [
+      { name: 'debt_to_inflow_ratio', label: 'Debt-to-Income Ratio', step: 0.1 },
+      { name: 'current_ratio_proxy', label: 'Liquidity Ratio', step: 0.1 },
+      { name: 'working_capital_cycle_days', label: 'Working Capital Cycle (days)', step: 1 },
+      { name: 'annuity_to_income_ratio', label: 'Loan Repayment Burden', step: 0.01 },
+    ],
+  },
+  {
+    key: 'p6', title: 'P6 — Stability & Vintage', subtitle: 'GSTN registry + MCA via Karza',
+    fields: [
+      { name: 'gstin_age_years', label: 'Business Vintage (years)', step: 0.1 },
+      { name: 'address_churn_flag', label: 'Address Changed (0=No, 1=Yes)', step: 1 },
+      { name: 'promoter_churn_flag', label: 'Promoter Changed (0=No, 1=Yes)', step: 1 },
+      { name: 'directorship_overlap_flag', label: 'Directorship Risk (0=No, 1=Yes)', step: 1 },
+      { name: 'days_employed_years', label: 'Employment Continuity (years)', step: 0.1 },
+    ],
+  },
+];
 
-  const handleChange = (e) => {
-    const { name, value, type } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: type === 'number' ? (value === '' ? undefined : parseFloat(value)) : value
-    }));
-    setActiveDemo(null);
-  };
+export const CONSISTENCY_FIELDS = [
+  { name: 'gst_annual_turnover_lakhs', label: 'Annual GST Turnover (Rs Lakhs)' },
+  { name: 'electricity_kwh_monthly', label: 'Monthly Electricity (kWh)' },
+  { name: 'epfo_headcount', label: 'EPFO Headcount' },
+  { name: 'salary_outflow_monthly_lakhs', label: 'Monthly Salary Outflow (Rs Lakhs)' },
+  { name: 'gstr1_sales_lakhs', label: 'Monthly GSTR-1 Sales (Rs Lakhs)' },
+  { name: 'upi_credit_inflow_lakhs', label: 'Monthly UPI Inflow (Rs Lakhs)' },
+  { name: 'bank_credit_inflow_lakhs', label: 'Monthly Bank Credit (Rs Lakhs)' },
+  { name: 'ewaybill_value_lakhs', label: 'E-Way Bill Value (Rs Lakhs)' },
+];
 
+export function countFilled(fields, formData) {
+  return fields.reduce((n, f) => (formData[f.name] !== undefined && formData[f.name] !== '' ? n + 1 : n), 0);
+}
+
+export function completenessTone(filled, total) {
+  if (filled === 0) return 'neutral';
+  if (filled === total) return 'success';
+  return 'accent';
+}
+
+/** Full list of navigable sections for this form, used to drive the workspace sidebar. */
+export function getFormSections(formData) {
+  const gstinFilled = formData.gstin ? 1 : 0;
+  return [
+    { key: 'identity', label: 'Identity', filled: gstinFilled, total: 1 },
+    ...PILLAR_SECTIONS.map(s => ({ key: s.key, label: s.title.replace(/^P\d — /, ''), filled: countFilled(s.fields, formData), total: s.fields.length })),
+    { key: 'consistency', label: 'Consistency inputs', filled: countFilled(CONSISTENCY_FIELDS, formData), total: CONSISTENCY_FIELDS.length },
+  ];
+}
+
+function SectionCard({ id, title, subtitle, badge, children }) {
+  return (
+    <Card as="section" id={id} className="section-card">
+      <div className="section-card-head">
+        <div>
+          <h3 className="section-card-title">{title}</h3>
+          {subtitle && <div className="section-card-subtitle">{subtitle}</div>}
+        </div>
+        {badge}
+      </div>
+      <div className="section-card-body">{children}</div>
+    </Card>
+  );
+}
+
+export default function MSMEForm({ formId, formData, onChange, activeDemo, onDemo, onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     onSubmit(formData);
   };
 
   return (
-    <div className="form-card">
-      <h2>Assess MSME</h2>
-
-      <div className="demo-buttons">
-        <span className="demo-label">Demo profiles:</span>
-        {Object.entries(DEMO_PROFILES).map(([key, p]) => (
-          <button key={key} className={`demo-btn ${activeDemo === key ? 'active' : ''}`}
-            onClick={() => handleDemo(key)} type="button">
-            {p.label}
-          </button>
-        ))}
+    <form id={formId} onSubmit={handleSubmit} className="assess-form">
+      <div className="demo-rail">
+        <span className="demo-label">Demo profiles</span>
+        <div className="demo-chips">
+          {Object.entries(DEMO_PROFILES).map(([key, p]) => (
+            <button
+              key={key}
+              type="button"
+              className={`demo-chip ${activeDemo === key ? 'active' : ''}`}
+              onClick={() => onDemo(key)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <form onSubmit={handleSubmit}>
-        <div className="form-section">
-          <h3>Identity</h3>
-          <div className="form-row">
-            <div className="form-group">
-              <label>GSTIN *</label>
-              <input name="gstin" value={formData.gstin || ''} onChange={handleChange} required placeholder="e.g. 24AABCU9603R1ZP" />
-            </div>
-            <div className="form-group">
-              <label>Industry Type</label>
-              <select name="industry_type" value={formData.industry_type || 'manufacturing'} onChange={handleChange}>
-                <option value="manufacturing">Manufacturing</option>
-                <option value="services">Services</option>
-                <option value="trading">Trading</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Turnover Band</label>
-              <select name="turnover_band" value={formData.turnover_band || ''} onChange={handleChange}>
-                <option value="">Select</option>
-                <option value="<25L">Below Rs 25L</option>
-                <option value="25L-1Cr">Rs 25L - Rs 1Cr</option>
-                <option value="1Cr-5Cr">Rs 1Cr - Rs 5Cr</option>
-                <option value=">5Cr">Above Rs 5Cr</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <label>State</label>
-              <input name="state" value={formData.state || ''} onChange={handleChange} placeholder="e.g. Gujarat" />
-            </div>
+      <SectionCard id="identity" title="Identity" badge={<Badge tone={completenessTone(formData.gstin ? 1 : 0, 1)}>{formData.gstin ? 1 : 0}/1</Badge>}>
+        <div className="form-grid">
+          <div className="form-group">
+            <label>GSTIN *</label>
+            <input name="gstin" value={formData.gstin || ''} onChange={onChange} required placeholder="e.g. 24AABCU9603R1ZP" />
+          </div>
+          <div className="form-group">
+            <label>Industry type</label>
+            <select name="industry_type" value={formData.industry_type || 'manufacturing'} onChange={onChange}>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="services">Services</option>
+              <option value="trading">Trading</option>
+            </select>
+          </div>
+          <div className="form-group">
+            <label>Turnover band</label>
+            <select name="turnover_band" value={formData.turnover_band || ''} onChange={onChange}>
+              <option value="">Select</option>
+              <option value="<25L">Below Rs 25L</option>
+              <option value="25L-1Cr">Rs 25L – Rs 1Cr</option>
+              <option value="1Cr-5Cr">Rs 1Cr – Rs 5Cr</option>
+              <option value=">5Cr">Above Rs 5Cr</option>
+            </select>
+          </div>
+          <div className="form-group">
+            <label>State</label>
+            <input name="state" value={formData.state || ''} onChange={onChange} placeholder="e.g. Gujarat" />
           </div>
         </div>
+      </SectionCard>
 
-        <PillarSection title="P1 — Cash Flow Resilience" subtitle="Source: Bank statement via Setu Account Aggregator API" fields={[
-          { name: 'inflow_cv',              label: 'Cash Flow Volatility (CV)',        step: 0.01 },
-          { name: 'min_balance_days',       label: 'Days Above Minimum Balance',       step: 1    },
-          { name: 'inflow_outflow_lag',     label: 'Payment Collection Lag (days)',    step: 1    },
-          { name: 'drawdown_recovery_days', label: 'Recovery Time from Dip (days)',    step: 1    },
-          { name: 'loss_absorption_buffer', label: 'Cash Buffer (days of outflow)',    step: 1    },
-        ]} formData={formData} onChange={handleChange} />
+      {PILLAR_SECTIONS.map((section) => {
+        const filled = countFilled(section.fields, formData);
+        return (
+          <SectionCard
+            key={section.key}
+            id={section.key}
+            title={section.title}
+            subtitle={section.subtitle}
+            badge={<Badge tone={completenessTone(filled, section.fields.length)}>{filled}/{section.fields.length}</Badge>}
+          >
+            <div className="pillar-fields">
+              {section.fields.map(f => (
+                <div className="form-group" key={f.name}>
+                  <label>
+                    {f.label}
+                    {FIELD_INFO[f.name] && <InfoTip text={FIELD_INFO[f.name]} />}
+                  </label>
+                  <input
+                    type="number"
+                    name={f.name}
+                    value={formData[f.name] ?? ''}
+                    onChange={onChange}
+                    step={f.step || 0.01}
+                    placeholder="optional"
+                  />
+                </div>
+              ))}
+            </div>
+          </SectionCard>
+        );
+      })}
 
-        <PillarSection title="P2 — Revenue Quality" subtitle="Source: GSTN Sandbox API + credit bureau APIs (CIBIL / Experian / Equifax)" fields={[
-          { name: 'gst_mismatch_pct',         label: 'GSTR-1 vs GSTR-3B Mismatch',     step: 0.01 },
-          { name: 'gst_filing_punctuality',   label: 'GST Filing Punctuality (0-1)',    step: 0.01 },
-          { name: 'itc_reversal_freq',        label: 'ITC Reversal Frequency',          step: 0.01 },
-          { name: 'buyer_concentration_hhi',  label: 'Buyer Concentration HHI (0-1)',   step: 0.01 },
-          { name: 'ext_source_1',             label: 'Credit Bureau Score 1 (0-1)',     step: 0.01 },
-          { name: 'ext_source_2',             label: 'Credit Bureau Score 2 (0-1)',     step: 0.01 },
-          { name: 'ext_source_3',             label: 'Credit Bureau Score 3 (0-1)',     step: 0.01 },
-        ]} formData={formData} onChange={handleChange} />
-
-        <PillarSection title="P3 — Obligation Discipline" subtitle="Source: EPFO public data + state DISCOM API + GSTN + bank statement" fields={[
-          { name: 'epfo_payment_regularity', label: 'EPFO Payment Regularity (0-1)',  step: 0.01 },
-          { name: 'utility_delinquency_flag',label: 'Utility Delinquency (0=No, 1=Yes)', step: 1 },
-          { name: 'gst_late_fee_incidence',  label: 'GST Late Filing Rate',           step: 0.01 },
-          { name: 'emi_bounce_rate',         label: 'EMI Bounce Rate',                step: 0.01 },
-          { name: 'avg_days_past_due',       label: 'Avg Days Past Due',              step: 1    },
-        ]} formData={formData} onChange={handleChange} />
-
-        <PillarSection title="P4 — Operational Vitality" subtitle="Source: EPFO public ECR filings + state DISCOM API + GSTN purchase data" fields={[
-          { name: 'epfo_headcount_delta_6m',  label: 'Headcount Growth 6m (-1 to +1)',  step: 0.01 },
-          { name: 'epfo_headcount_delta_12m', label: 'Headcount Growth 12m (-1 to +1)', step: 0.01 },
-          { name: 'electricity_kwh_trend',    label: 'Electricity Trend (-1 to +1)',     step: 0.01 },
-          { name: 'supplier_diversity_score', label: 'Supplier Diversity (0-1)',         step: 0.01 },
-        ]} formData={formData} onChange={handleChange} />
-
-        <PillarSection title="P5 — Leverage & Liquidity" subtitle="Source: Bank statement (Setu AA) + credit bureau" fields={[
-          { name: 'debt_to_inflow_ratio',       label: 'Debt-to-Income Ratio',          step: 0.1  },
-          { name: 'current_ratio_proxy',        label: 'Liquidity Ratio',               step: 0.1  },
-          { name: 'working_capital_cycle_days', label: 'Working Capital Cycle (days)',  step: 1    },
-          { name: 'annuity_to_income_ratio',    label: 'Loan Repayment Burden',         step: 0.01 },
-        ]} formData={formData} onChange={handleChange} />
-
-        <PillarSection title="P6 — Stability & Vintage" subtitle="Source: GSTN public registry + MCA portal via Karza API" fields={[
-          { name: 'gstin_age_years',          label: 'Business Vintage (years)',           step: 0.1 },
-          { name: 'address_churn_flag',       label: 'Address Changed (0=No, 1=Yes)',      step: 1   },
-          { name: 'promoter_churn_flag',      label: 'Promoter Changed (0=No, 1=Yes)',     step: 1   },
-          { name: 'directorship_overlap_flag',label: 'Directorship Risk (0=No, 1=Yes)',    step: 1   },
-          { name: 'days_employed_years',      label: 'Employment Continuity (years)',      step: 0.1 },
-        ]} formData={formData} onChange={handleChange} />
-
-        <div className="form-section">
-          <h3>Consistency Engine Inputs <span style={{ fontSize: 11, fontWeight: 400, color: '#94a3b8' }}>(optional — used for cross-source fraud detection only, not in the ML score)</span></h3>
-          <div className="form-row">
-            {[
-              { name: 'gst_annual_turnover_lakhs',    label: 'Annual GST Turnover (Rs Lakhs)'    },
-              { name: 'electricity_kwh_monthly',      label: 'Monthly Electricity (kWh)'         },
-              { name: 'epfo_headcount',               label: 'EPFO Headcount'                    },
-              { name: 'salary_outflow_monthly_lakhs', label: 'Monthly Salary Outflow (Rs Lakhs)' },
-              { name: 'gstr1_sales_lakhs',            label: 'Monthly GSTR-1 Sales (Rs Lakhs)'   },
-              { name: 'upi_credit_inflow_lakhs',      label: 'Monthly UPI Inflow (Rs Lakhs)'     },
-              { name: 'bank_credit_inflow_lakhs',     label: 'Monthly Bank Credit (Rs Lakhs)'    },
-              { name: 'ewaybill_value_lakhs',         label: 'E-Way Bill Value (Rs Lakhs)'       },
-            ].map(f => (
-              <div className="form-group" key={f.name}>
-                <label>
-                  {f.label}
-                  {FIELD_INFO[f.name] && <InfoTip text={FIELD_INFO[f.name]} />}
-                </label>
-                <input type="number" name={f.name} value={formData[f.name] ?? ''} onChange={handleChange} step="0.1" placeholder="optional" />
-              </div>
-            ))}
-          </div>
+      <SectionCard
+        id="consistency"
+        title="Consistency engine inputs"
+        subtitle="Optional — cross-source fraud detection only, not used in the ML score"
+        badge={<Badge tone={completenessTone(countFilled(CONSISTENCY_FIELDS, formData), CONSISTENCY_FIELDS.length)}>{countFilled(CONSISTENCY_FIELDS, formData)}/{CONSISTENCY_FIELDS.length}</Badge>}
+      >
+        <div className="pillar-fields">
+          {CONSISTENCY_FIELDS.map(f => (
+            <div className="form-group" key={f.name}>
+              <label>
+                {f.label}
+                {FIELD_INFO[f.name] && <InfoTip text={FIELD_INFO[f.name]} />}
+              </label>
+              <input type="number" name={f.name} value={formData[f.name] ?? ''} onChange={onChange} step="0.1" placeholder="optional" />
+            </div>
+          ))}
         </div>
-
-        <button type="submit" className="submit-btn" disabled={loading}>
-          {loading ? 'Assessing...' : 'Generate Financial Health Card'}
-        </button>
-      </form>
-    </div>
-  );
-}
-
-function PillarSection({ title, subtitle, fields, formData, onChange }) {
-  return (
-    <div className="form-section">
-      <h3>
-        {title}
-        {subtitle && <span style={{ fontSize: 10, fontWeight: 400, color: '#94a3b8', marginLeft: 8 }}>{subtitle}</span>}
-      </h3>
-      <div className="form-row">
-        {fields.map(f => (
-          <div className="form-group" key={f.name}>
-            <label>
-              {f.label}
-              {FIELD_INFO[f.name] && <InfoTip text={FIELD_INFO[f.name]} />}
-            </label>
-            <input
-              type="number"
-              name={f.name}
-              value={formData[f.name] ?? ''}
-              onChange={onChange}
-              step={f.step || 0.01}
-              placeholder="optional"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
+      </SectionCard>
+    </form>
   );
 }

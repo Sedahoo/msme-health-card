@@ -2,7 +2,7 @@
   "name": "msme-health-card",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://aman462006.github.io/msme-health-card",
+  "homepage": "https://sedahoo.github.io/msme-health-card",
   "devDependencies": {
     "gh-pages": "^6.3.0"
   },
@@ -12,8 +12,10 @@
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.18.1",
+    "lucide-react": "^1.24.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1",
     "react-scripts": "5.0.1",
     "recharts": "^3.9.2",
     "web-vitals": "^2.1.4"

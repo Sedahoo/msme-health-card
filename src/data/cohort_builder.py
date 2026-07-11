@@ -119,10 +119,12 @@ def get_peer_percentile(pd_value: float, cohort: str, cohort_data: dict) -> floa
     key = cohort if cohort in cohort_data else "_global"
     thresholds = cohort_data[key]["pd_percentiles"]  # index i = i-th percentile of PD
 
-    # Find where this PD falls in the cohort distribution
+    # Find where this PD falls in the cohort distribution.
+    # searchsorted returns len(thresholds) (= 101) for a PD above every
+    # threshold, so clamp to keep the percentile inside [0, 100].
     pd_percentile_rank = float(np.searchsorted(thresholds, pd_value))
     # Invert: lower PD = better score
-    return round(100.0 - pd_percentile_rank, 1)
+    return round(max(0.0, min(100.0, 100.0 - pd_percentile_rank)), 1)
 
 
 def get_eligibility_thresholds(cohort: str, cohort_data: dict) -> dict:

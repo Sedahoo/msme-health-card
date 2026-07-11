@@ -85,7 +85,12 @@ def predict_thin_file(
     90% coverage guarantee (distribution-free, finite-sample).
     predict_set returns (point_preds, sets) where sets shape = (n, n_classes, 1).
     """
-    base_pd = mapie.estimator_.predict_proba(X[THIN_FILE_FEATURES])[:, 1]
+    # MAPIE 1.x stores the fitted base estimator on `_estimator`;
+    # older releases exposed it as `estimator_`.
+    base = getattr(mapie, "_estimator", None) or getattr(mapie, "estimator_", None)
+    if base is None:
+        raise AttributeError("SplitConformalClassifier has no accessible base estimator")
+    base_pd = base.predict_proba(X[THIN_FILE_FEATURES])[:, 1]
     _, psets = mapie.predict_set(X[THIN_FILE_FEATURES])
 
     results = []
