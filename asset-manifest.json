@@ -1,15 +1,15 @@
 {
   "files": {
     "main.css": "/msme-health-card/static/css/main.0adb365b.css",
-    "main.js": "/msme-health-card/static/js/main.91281630.js",
+    "main.js": "/msme-health-card/static/js/main.9c55fd7a.js",
     "static/js/453.6c4fbaa7.chunk.js": "/msme-health-card/static/js/453.6c4fbaa7.chunk.js",
     "index.html": "/msme-health-card/index.html",
     "main.0adb365b.css.map": "/msme-health-card/static/css/main.0adb365b.css.map",
-    "main.91281630.js.map": "/msme-health-card/static/js/main.91281630.js.map",
+    "main.9c55fd7a.js.map": "/msme-health-card/static/js/main.9c55fd7a.js.map",
     "453.6c4fbaa7.chunk.js.map": "/msme-health-card/static/js/453.6c4fbaa7.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.0adb365b.css",
-    "static/js/main.91281630.js"
+    "static/js/main.9c55fd7a.js"
   ]
 }
