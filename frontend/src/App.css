@@ -1016,6 +1016,8 @@
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1024px) {
+  /* Guard: no layout element may widen the document past the viewport */
+  .app, .workspace { overflow-x: clip; }
   .hero-grid { grid-template-columns: 1fr; gap: var(--sp-10); }
   .hero-title { font-size: 48px; }
   .hero-visual { max-width: 480px; }
@@ -1040,27 +1042,41 @@
     flex-direction: row; align-items: center;
     border-right: none; border-bottom: 1px solid var(--border);
     overflow-x: auto; z-index: 20;
+    scrollbar-width: none;
   }
+  .ws-sidebar::-webkit-scrollbar { display: none; }
   .ws-sidebar-inner { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); }
-  .ws-back { margin-bottom: 0; }
+  .ws-back { margin-bottom: 0; white-space: nowrap; }
   .ws-brand-row { margin-bottom: 0; padding: 0; }
   .ws-brand-name { display: none; }
   .ws-nav { flex-direction: row; gap: var(--sp-1); }
   .ws-nav + .ws-nav { margin-top: 0; margin-left: var(--sp-4); }
   .ws-nav-label { display: none; }
-  .ws-nav-item { white-space: nowrap; padding: 7px var(--sp-3); }
+  .ws-nav-item { white-space: nowrap; padding: 9px var(--sp-3); }
   .ws-sidebar-footer { display: none; }
-  .ws-header { padding: var(--sp-3) var(--sp-4); }
+  /* Header: title and actions may share a row when they fit, wrap when they don't */
+  .ws-header { padding: var(--sp-3) var(--sp-4); flex-wrap: wrap; row-gap: var(--sp-3); }
+  .ws-header > div:first-child { min-width: 0; }
+  .ws-title { overflow-wrap: anywhere; }
+  .ws-header-actions { flex-wrap: wrap; }
   .ws-content { padding: var(--sp-5) var(--sp-4) var(--sp-12); }
+  /* Sticky section-nav strip + header are taller than the desktop header */
+  .ws-content > *, .section-card, .report-section, .health-card #summary { scroll-margin-top: 124px; }
 }
 
 @media (max-width: 720px) {
   .topbar-inner { padding: 0 var(--sp-4); gap: var(--sp-4); }
   .brand-name { display: none; }
+  /* The Prototype badge is decoration the hero eyebrow already repeats — CTA wins */
+  .topbar-actions .ui-badge { display: none; }
+  .topbar .btn { font-size: 12.5px; padding: 8px 14px; }
+  .topnav { gap: var(--sp-4); }
   .land-inner, .hero-grid { padding-left: var(--sp-4); padding-right: var(--sp-4); }
   .hero { padding: var(--sp-12) 0 var(--sp-10); }
   .hero-title { font-size: 38px; }
-  .hero-stats { flex-wrap: wrap; gap: var(--sp-6); }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-stats { flex-wrap: wrap; gap: var(--sp-5) var(--sp-8); }
+  .hero-stats dt { font-size: 20px; }
   .land-section { padding: var(--sp-10) 0 var(--sp-12); }
   .land-h2 { font-size: 28px; }
   .cta-headline { font-size: 32px; }
@@ -1069,4 +1085,11 @@
   .source-row { grid-template-columns: 1fr; gap: var(--sp-2); }
   .section-card, .card-header, .summary-card, .report-section { padding: var(--sp-4); }
   .score-number { font-size: 42px; }
+  .card-title-row h2 { font-size: 17px; }
+  /* 16px stops iOS Safari from zooming the page on focus */
+  .form-group input, .form-group select { font-size: 16px; }
+  /* Header actions become full-width thumb targets under the title */
+  .ws-header-actions { width: 100%; }
+  .ws-header-actions .btn { flex: 1; }
+  .info-tip-bubble { max-width: calc(100vw - 24px); }
 }
