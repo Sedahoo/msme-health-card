@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/:path*", "destination": "https://web-production-743d6.up.railway.app/:path*" }
+  ]
+}
