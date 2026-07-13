@@ -2,8 +2,8 @@
 
 An AI-driven credit assessment system that gives New-to-Credit MSMEs a transparent, explainable financial health score — like a CIBIL score, but built entirely from alternative data sources (GST, EPFO, bank statements, electricity, UPI) without requiring ITR history or prior credit.
 
-**Live Demo:** https://aman462006.github.io/msme-health-card  
-**Backend API:** https://msme-health-card-production.up.railway.app/health
+**Live Demo:** https://sedahoo.github.io/msme-health-card  
+**Backend API:** https://msme-health-api.vercel.app/health
 
 ---
 
@@ -150,6 +150,7 @@ A firm can fake one source. It cannot simultaneously fake electricity bills (DIS
 │  • InfoTip tooltips on every field      │
 │  • Health Card with SHAP explanations   │
 │  Deployed: GitHub Pages                 │
+│  https://sedahoo.github.io/msme-health-card │
 └────────────────┬────────────────────────┘
                  │ POST /assess
                  ▼
@@ -161,7 +162,8 @@ A firm can fake one source. It cannot simultaneously fake electricity bills (DIS
 │  • Cohort percentile lookup             │
 │  • Consistency engine                   │
 │  • Eligibility decision                 │
-│  Deployed: Railway (Docker)             │
+│  Deployed: Vercel (serverless)          │
+│  https://msme-health-api.vercel.app     │
 └────────────────┬────────────────────────┘
                  │
         ┌────────┴────────┐
@@ -181,10 +183,10 @@ A firm can fake one source. It cannot simultaneously fake electricity bills (DIS
 ```
 ├── train.py                    # Full 7-step training pipeline
 ├── train_thin.py               # Thin-file model only
-├── requirements.txt            # Inference dependencies (Railway)
+├── requirements.txt            # Inference dependencies (Vercel)
 ├── requirements-train.txt      # Full training dependencies (local)
-├── Dockerfile                  # Railway deployment
-├── railway.json                # Railway config
+├── Dockerfile                  # Docker image for local/cloud deployment
+├── railway.json                # Railway config (fallback deployment)
 │
 ├── src/
 │   ├── config.py               # Feature lists, pillar definitions, paths
@@ -224,9 +226,9 @@ A firm can fake one source. It cannot simultaneously fake electricity bills (DIS
 └── frontend/
     ├── src/
     │   ├── App.js              # Page routing, API call
-    │   ├── App.css             # Glassmorphism design system
+    │   ├── App.css             # Design system
     │   └── components/
-    │       ├── LandingPage.js  # Hero + feature overview
+    │       ├── LandingPage.js  # Hero + methodology overview
     │       ├── MSMEForm.js     # 38-field assessment form with InfoTips
     │       ├── HealthCard.js   # Score display + SHAP explanations
     │       └── InfoTip.js      # Portal-based tooltip (bypasses overflow clip)
@@ -239,10 +241,7 @@ A firm can fake one source. It cannot simultaneously fake electricity bills (DIS
 
 ### Backend
 ```bash
-# Install inference dependencies
 pip install -r requirements.txt
-
-# Start API
 uvicorn src.api.main:app --reload --port 8000
 ```
 
@@ -257,7 +256,6 @@ npm start
 
 ### Retraining the Model
 ```bash
-# Install full training dependencies
 pip install -r requirements-train.txt
 
 # Download Kaggle dataset (requires .kaggle/kaggle.json)

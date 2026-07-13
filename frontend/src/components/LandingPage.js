@@ -73,7 +73,10 @@ export default function LandingPage({ onGetStarted }) {
               <button className="btn btn-primary btn-lg" onClick={onGetStarted}>
                 Start assessment <ArrowRight size={16} strokeWidth={2.25} />
               </button>
-              <a className="btn btn-ghost btn-lg" href="#methodology">View methodology</a>
+              <button
+                className="btn btn-ghost btn-lg"
+                onClick={() => document.getElementById('methodology').scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              >View methodology</button>
             </div>
             <dl className="hero-stats">
               {[['30', 'Features'], ['6', 'Pillars'], ['5', 'Data sources'], ['<1s', 'Decision']].map(([n, l]) => (
